@@ -12,7 +12,7 @@ const V = [
 {w:"Entschuldigung",t:"Excuse me / Sorry",ex:"Entschuldigung, wo ist der Bahnhof?",ee:"Excuse me, where is the train station?",l:"A1",c:"Greetings & Basics",p:"other"},
 {w:"Ja",t:"Yes",ex:"Ja, ich komme aus Deutschland.",ee:"Yes, I come from Germany.",l:"A1",c:"Greetings & Basics",p:"other"},
 {w:"Nein",t:"No",ex:"Nein, das stimmt nicht.",ee:"No, that's not right.",l:"A1",c:"Greetings & Basics",p:"other"},
-{w:"Willkommen",t:"Welcome",ex:"Herzlich willkommen in Berlin!",ee:"Warmly welcome to Berlin!",l:"A1",c:"Greetings & Basics",p:"other"},
+{w:"Willkommen",t:"Welcome",ex:"Herzlich willkommen in Berlin!",ee:"Welcome to Berlin!",l:"A1",c:"Greetings & Basics",p:"other"},
 {w:"Wie geht es Ihnen?",t:"How are you? (formal)",ex:"Wie geht es Ihnen heute?",ee:"How are you today?",l:"A1",c:"Greetings & Basics",p:"other"},
 {w:"Mir geht es gut",t:"I'm fine",ex:"Mir geht es gut, danke.",ee:"I'm fine, thank you.",l:"A1",c:"Greetings & Basics",p:"other"},
 // ===== PRONOUNS (A1) =====
@@ -431,7 +431,7 @@ const V = [
 {w:"fallen",t:"to fall",ex:"Die Blätter fallen im Herbst.",ee:"The leaves fall in autumn.",l:"A2",c:"Verbs",p:"verb",pp:"gefallen",aux:"sein"},
 {w:"verlieren",t:"to lose",ex:"Ich habe meinen Schlüssel verloren.",ee:"I lost my key.",l:"A2",c:"Verbs",p:"verb",pp:"verloren"},
 {w:"gewinnen",t:"to win",ex:"Wer hat das Spiel gewonnen?",ee:"Who won the game?",l:"A2",c:"Verbs",p:"verb",pp:"gewonnen"},
-{w:"ziehen",t:"to pull / to move",ex:"Wir ziehen nach München.",ee:"We're moving to Munich.",l:"A2",c:"Verbs",p:"verb",pp:"gezogen"},
+{w:"ziehen",t:"to pull / to move (relocate)",ex:"Wir ziehen nach München.",ee:"We're moving to Munich.",l:"A2",c:"Verbs",p:"verb",pp:"gezogen",aux:"sein",cs:"haben when transitive 'to pull' (Ich habe den Wagen gezogen); sein when intransitive 'to relocate', as in this example (Wir sind nach München gezogen)"},
 {w:"sich vorstellen",t:"to introduce / to imagine",ex:"Darf ich mich vorstellen?",ee:"May I introduce myself?",l:"A2",c:"Verbs",p:"verb",pp:"vorgestellt"},
 {w:"sich interessieren",t:"to be interested in",ex:"Ich interessiere mich für Kunst.",ee:"I'm interested in art.",l:"A2",c:"Verbs",p:"verb",pp:"interessiert"},
 {w:"sich entschuldigen",t:"to apologize",ex:"Ich entschuldige mich für die Verspätung.",ee:"I apologize for the delay.",l:"A2",c:"Verbs",p:"verb",pp:"entschuldigt"},
@@ -852,7 +852,7 @@ const V = [
 {w:"die Eifersucht",a:"die",t:"jealousy",ex:"Eifersucht zerstört Beziehungen.",ee:"Jealousy destroys relationships.",l:"B1",c:"Emotions & Opinions",p:"noun",g:"f"},
 {w:"der Streit",a:"der",pl:"Streits",t:"argument / dispute",ex:"Wir hatten einen Streit.",ee:"We had an argument.",l:"B1",c:"Emotions & Opinions",p:"noun",g:"m"},
 {w:"sich streiten",t:"to argue / quarrel",ex:"Sie streiten sich ständig.",ee:"They argue constantly.",l:"B1",c:"Verbs",p:"verb",pp:"gestritten"},
-{w:"sich scheiden lassen",t:"to get divorced",ex:"Sie lassen sich scheiden.",ee:"They're getting divorced.",l:"B1",c:"Verbs",p:"verb",pp:"geschieden"},
+{w:"sich scheiden lassen",t:"to get divorced",ex:"Sie lassen sich scheiden.",ee:"They're getting divorced.",l:"B1",c:"Verbs",p:"verb",pp:"scheiden lassen",aux:"haben",cs:"lassen-construction: Perfekt uses the double infinitive 'hat sich scheiden lassen', not a Partizip II of scheiden alone"},
 {w:"heiraten",t:"to marry",ex:"Sie heiraten im Juni.",ee:"They're getting married in June.",l:"A2",c:"Verbs",p:"verb",pp:"geheiratet"},
 // ===== MORE FOOD (A2) =====
 {w:"die Tomate",a:"die",pl:"Tomaten",t:"tomato",ex:"Ich kaufe frische Tomaten.",ee:"I buy fresh tomatoes.",l:"A1",c:"Food & Drink",p:"noun",g:"f"},
@@ -909,7 +909,7 @@ const V = [
 {w:"die Größe",a:"die",pl:"Größen",t:"size",ex:"Welche Größe haben Sie?",ee:"What size are you?",l:"A2",c:"Clothing",p:"noun",g:"f"},
 {w:"anprobieren",t:"to try on",ex:"Darf ich die Hose anprobieren?",ee:"May I try on the pants?",l:"A2",c:"Verbs",p:"verb",pp:"anprobiert"},
 {w:"anziehen",t:"to put on (clothes)",ex:"Ich ziehe meine Jacke an.",ee:"I put on my jacket.",l:"A2",c:"Verbs",p:"verb",pp:"angezogen"},
-{w:"ausziehen",t:"to take off (clothes) / move out",ex:"Zieh deine Schuhe aus!",ee:"Take off your shoes!",l:"A2",c:"Verbs",p:"verb",pp:"ausgezogen"},
+{w:"ausziehen",t:"to take off (clothes) / to move out (of a home)",ex:"Zieh deine Schuhe aus!",ee:"Take off your shoes!",l:"A2",c:"Verbs",p:"verb",pp:"ausgezogen",cs:"haben for the transitive 'take off clothes' sense shown here (Ich habe die Schuhe ausgezogen); sein for the intransitive 'move out' sense (Er ist ausgezogen)"},
 // ===== SHOPPING EXPANDED (A2/B1) =====
 {w:"der Markt",a:"der",pl:"Märkte",t:"market",ex:"Samstags gehe ich auf den Markt.",ee:"On Saturdays I go to the market.",l:"A1",c:"Shopping & Money",p:"noun",g:"m"},
 {w:"das Angebot",a:"das",pl:"Angebote",t:"offer / special deal",ex:"Das Angebot gilt nur heute.",ee:"The offer is valid only today.",l:"A2",c:"Shopping & Money",p:"noun",g:"n"},
@@ -1155,7 +1155,7 @@ const V = [
 {w:"die Arbeitszeit",a:"die",pl:"Arbeitszeiten",t:"working hours",ex:"Meine Arbeitszeit ist flexibel.",ee:"My working hours are flexible.",l:"B1",c:"Work & Education",p:"noun",g:"f"},
 {w:"die Pause",a:"die",pl:"Pausen",t:"break / pause",ex:"Ich mache eine kurze Pause.",ee:"I'm taking a short break.",l:"A2",c:"Work & Education",p:"noun",g:"f"},
 // ===== MORE B1 VERBS (DAILY & SOCIAL) =====
-{w:"schaffen",t:"to manage / create",ex:"Ich habe es geschafft!",ee:"I made it!",l:"B1",c:"Verbs",p:"verb",pp:"geschafft"},
+{w:"schaffen",t:"to manage / to get done",ex:"Ich habe es geschafft!",ee:"I made it!",l:"B1",c:"Verbs",p:"verb",pp:"geschafft",cs:"This is the weak verb schaffen (schaffte, geschafft) = 'to manage'. The unrelated strong verb schaffen (schuf, geschaffen) means 'to create' (e.g. 'Gott schuf die Welt') and is a different conjugation — the two are easy to conflate."},
 {w:"klappen",t:"to work out / go well",ex:"Hat alles geklappt?",ee:"Did everything work out?",l:"A2",c:"Verbs",p:"verb",pp:"geklappt"},
 {w:"sich bemerkbar machen",t:"to become noticeable",ex:"Die Müdigkeit macht sich bemerkbar.",ee:"The tiredness is becoming noticeable.",l:"B2",c:"Verbs",p:"verb",pp:"bemerkbar gemacht"},
 {w:"erwarten",t:"to expect",ex:"Was erwartest du von mir?",ee:"What do you expect from me?",l:"B1",c:"Verbs",p:"verb",pp:"erwartet"},
@@ -1305,8 +1305,8 @@ const V = [
 {w:"November",a:"der",t:"November",ex:"Im November ist es dunkel und kalt.",ee:"In November it's dark and cold.",l:"A1",c:"Time & Calendar",p:"noun",g:"m"},
 {w:"Dezember",a:"der",t:"December",ex:"Im Dezember feiern wir Weihnachten.",ee:"In December we celebrate Christmas.",l:"A1",c:"Time & Calendar",p:"noun",g:"m"},
 // ===== CELEBRATIONS & CULTURE (A2/B1) =====
-{w:"das Weihnachten",a:"das",t:"Christmas",ex:"Frohe Weihnachten!",ee:"Merry Christmas!",l:"A1",c:"Daily Life",p:"noun",g:"n"},
-{w:"das Ostern",a:"das",t:"Easter",ex:"An Ostern suchen Kinder Eier.",ee:"At Easter children look for eggs.",l:"A2",c:"Daily Life",p:"noun",g:"n"},
+{w:"Weihnachten",a:"das",t:"Christmas",ex:"Frohe Weihnachten!",ee:"Merry Christmas!",l:"A1",c:"Daily Life",p:"noun",g:"n"},
+{w:"Ostern",a:"das",t:"Easter",ex:"An Ostern suchen Kinder Eier.",ee:"At Easter children look for eggs.",l:"A2",c:"Daily Life",p:"noun",g:"n"},
 {w:"der Feiertag",a:"der",pl:"Feiertage",t:"public holiday",ex:"Morgen ist ein Feiertag.",ee:"Tomorrow is a public holiday.",l:"A2",c:"Daily Life",p:"noun",g:"m"},
 {w:"die Tradition",a:"die",pl:"Traditionen",t:"tradition",ex:"Das ist eine alte Tradition.",ee:"That's an old tradition.",l:"B1",c:"Daily Life",p:"noun",g:"f"},
 {w:"feiern",t:"to celebrate",ex:"Wir feiern heute Geburtstag.",ee:"We're celebrating a birthday today.",l:"A2",c:"Verbs",p:"verb",pp:"gefeiert"},

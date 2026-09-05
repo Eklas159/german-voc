@@ -137,7 +137,18 @@ function loadProgress(){
 }
 function saveProgress(p){ localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }
 
-function todayStr(){ return new Date().toISOString().slice(0,10); }
+function todayStr(){
+  // Use the browser's LOCAL date, not UTC. toISOString() reports UTC, which
+  // silently rolls the "new cards today" counter over at a different clock
+  // time than the learner's actual midnight (e.g. still "yesterday" locally
+  // for hours after UTC midnight, or already "tomorrow" for learners west of
+  // UTC) — a real bug that let the daily new-word cap reset unpredictably.
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
 function loadDaily(){
   try {
     const d = JSON.parse(localStorage.getItem(DAILY_KEY));
@@ -203,16 +214,16 @@ function buildQueue(){
 
 function deckStats(){
   const now = Date.now();
-  let total=0, dueCount=0, mastered=0, seenCount=0;
+  let total=0, dueCount=0, mature=0, seenCount=0;
   V.forEach((entry, idx) => {
     if(!matchesLevel(entry)) return;
     total++;
     const s = getState(idx);
     if(s.seen) seenCount++;
     if(s.seen && s.due<=now) dueCount++;
-    if(s.box >= 5) mastered++;
+    if(s.box >= 5) mature++;
   });
-  return {total, dueCount, mastered, seenCount};
+  return {total, dueCount, mature, seenCount};
 }
 
 function renderStats(){
@@ -221,7 +232,10 @@ function renderStats(){
     `<span><b>${s.total}</b> in level</span>` +
     `<span><b>${s.dueCount}</b> due now</span>` +
     `<span><b>${s.seenCount}</b> studied</span>` +
-    `<span><b>${s.mastered}</b> mastered</span>` +
+    // "Mature" = reached a high Leitner box (reliably recalled *in this SRS format*
+    // recently). That is a scheduler state, not demonstrated real-world mastery of
+    // the word — so it's deliberately not labeled "mastered" here.
+    `<span title="Reached a high review box — reliable in SRS recall, not the same as full mastery"><b>${s.mature}</b> mature</span>` +
     `<span><b>${daily.newStudied}</b>/${NEW_WORDS_PER_DAY} new today</span>`;
 }
 
