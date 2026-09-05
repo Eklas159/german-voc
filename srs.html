@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German SRS Trainer — Spaced Repetition (A1–B2)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;font-size:14px;color:#1a1a1a;background:#f5f5f5}
+.header{background:linear-gradient(135deg,#1a237e,#283593);color:#fff;padding:15px 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.header h1{font-size:20px;margin-bottom:8px;text-align:center}
+.header .subtitle{font-size:11px;text-align:center;opacity:.8;margin-bottom:10px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.level-btn{padding:4px 14px;border:2px solid #fff;background:transparent;color:#fff;border-radius:20px;cursor:pointer;font-size:12px;font-weight:bold;transition:.2s}
+.level-btn.active,.level-btn:hover{background:#fff;color:#1a237e}
+.level-a1{border-color:#4caf50}.level-a1.active{background:#4caf50;color:#fff}
+.level-a2{border-color:#2196f3}.level-a2.active{background:#2196f3;color:#fff}
+.level-b1{border-color:#ff9800}.level-b1.active{background:#ff9800;color:#fff}
+.level-b2{border-color:#f44336}.level-b2.active{background:#f44336;color:#fff}
+.toggle-btn{padding:4px 12px;border:2px solid #fff;background:transparent;color:#fff;border-radius:20px;cursor:pointer;font-size:12px;font-weight:bold}
+.toggle-btn.active{background:#fff;color:#1a237e}
+a.nav-link{color:#bbdefb;font-size:11px;text-decoration:none}
+a.nav-link:hover{text-decoration:underline}
+.stats-bar{display:flex;justify-content:center;gap:18px;padding:10px;font-size:12px;color:#333;background:#fff;border-bottom:1px solid #ddd;flex-wrap:wrap}
+.stats-bar b{color:#1a237e}
+.container{max-width:600px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:24px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08);min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:10px;font-weight:bold;color:#fff;margin:0 auto 4px}
+.badge-a1{background:#4caf50}.badge-a2{background:#2196f3}.badge-b1{background:#ff9800}.badge-b2{background:#f44336}
+.front-word{font-size:26px;font-weight:bold;color:#1a237e}
+.article-tag{font-size:16px;font-weight:bold;color:#c62828;margin-right:4px}
+.speak-btn{cursor:pointer;font-size:18px;opacity:.7}
+.speak-btn:hover{opacity:1}
+.back-panel{display:none;flex-direction:column;gap:8px;border-top:1px dashed #ccc;padding-top:12px;margin-top:8px}
+.back-panel.show{display:flex}
+.translation{font-size:18px;color:#37474f}
+.example{font-size:13px;color:#333;background:#f0f4f8;padding:8px;border-radius:6px}
+.example-en{font-size:12px;color:#777;font-style:italic}
+.plural-note{font-size:11px;color:#888}
+.type-input{width:100%;padding:10px;font-size:15px;border:2px solid #ccc;border-radius:8px;margin-top:6px;text-align:center}
+.type-input:focus{outline:none;border-color:#1a237e}
+.result-msg{font-size:13px;font-weight:bold;margin-top:4px}
+.result-correct{color:#2e7d32}
+.result-wrong{color:#c62828}
+.btn-row{display:flex;gap:8px;margin-top:16px}
+.btn-row button{flex:1;padding:12px 6px;border:none;border-radius:8px;font-size:13px;font-weight:bold;color:#fff;cursor:pointer;transition:.15s}
+.btn-row button:active{transform:scale(.96)}
+.btn-again{background:#e53935}
+.btn-hard{background:#fb8c00}
+.btn-good{background:#43a047}
+.btn-easy{background:#1e88e5}
+.action-row{display:flex;gap:10px;margin-top:14px;justify-content:center}
+.action-row button{padding:9px 16px;border:none;border-radius:20px;background:#1a237e;color:#fff;font-size:13px;cursor:pointer}
+.action-row button.secondary{background:#eee;color:#333}
+.empty-state{text-align:center;padding:40px 20px;color:#555}
+.empty-state h2{margin-bottom:10px;color:#1a237e}
+.progress-bar-wrap{background:#e0e0e0;border-radius:10px;height:8px;overflow:hidden;margin:10px 0}
+.progress-bar{background:#43a047;height:100%;transition:width .3s}
+.footer{text-align:center;padding:15px;font-size:11px;color:#888;border-top:2px solid #1a237e;margin-top:20px}
+.small-link{font-size:11px;color:#1a237e;cursor:pointer;text-decoration:underline;text-align:center;display:block;margin-top:14px}
+</style>
+</head>
+<body>
+<div style="background:#0d0d0d;padding:6px 10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:11px">
+  <a href="https://eklas159.github.io/german-grammar/hub.html" style="color:#ffca28;text-decoration:none;font-weight:bold">🏠 Hub</a>
+  <a href="https://eklas159.github.io/german-grammar/" style="color:#bbdefb;text-decoration:none">📖 Grammar</a>
+  <a href="https://eklas159.github.io/german-voc/" style="color:#bbdefb;text-decoration:none">📚 Vocab</a>
+  <a href="https://eklas159.github.io/german-voc/srs.html" style="color:#bbdefb;text-decoration:none">🧠 SRS</a>
+  <a href="https://eklas159.github.io/german-grammar/quiz.html" style="color:#bbdefb;text-decoration:none">📝 Quiz</a>
+  <a href="https://eklas159.github.io/german-grammar/study-plan.html" style="color:#bbdefb;text-decoration:none">🎯 Study Plan</a>
+</div>
+<div class="header">
+  <h1>🧠 German SRS Trainer</h1>
+  <p class="subtitle">Spaced repetition over the same 1,296-word deck • Leitner system</p>
+  <div class="controls">
+    <button class="level-btn active" data-level="all">All Due</button>
+    <button class="level-btn level-a1" data-level="A1">A1</button>
+    <button class="level-btn level-a2" data-level="A2">A2</button>
+    <button class="level-btn level-b1" data-level="B1">B1</button>
+    <button class="level-btn level-b2" data-level="B2">B2</button>
+  </div>
+  <div class="controls" style="margin-top:6px">
+    <button class="toggle-btn active" id="dirDE" title="See German, recall English">DE → EN</button>
+    <button class="toggle-btn" id="dirEN" title="See English, recall German">EN → DE</button>
+    <button class="toggle-btn" id="modeFlip" title="Flip card, self-grade">Flip mode</button>
+    <button class="toggle-btn" id="modeType" title="Type the answer">Type mode</button>
+  </div>
+  <div class="controls" style="margin-top:6px">
+    <a class="nav-link" href="index.html">← Back to full vocab list</a>
+  </div>
+</div>
+
+<div class="stats-bar" id="statsBar">Loading deck…</div>
+
+<div class="container">
+  <div id="sessionArea"></div>
+  <span class="small-link" id="resetLink">Reset all SRS progress</span>
+  <span class="small-link" id="exportLink">Export progress (backup)</span>
+  <span class="small-link" id="importLink">Import progress</span>
+  <input type="file" id="importFile" style="display:none" accept="application/json">
+</div>
+
+<div class="footer">
+  <strong>German SRS Trainer</strong> • Leitner boxes 0–6 • Progress saved locally in this browser (localStorage)<br>
+  Ratings: <b style="color:#e53935">Again</b> = forgot · <b style="color:#fb8c00">Hard</b> = struggled · <b style="color:#43a047">Good</b> = recalled · <b style="color:#1e88e5">Easy</b> = instant
+</div>
+
+<script src="vocab-data.js"></script>
+<script>
+// ====== TTS ======
+let germanVoice = null;
+function loadVoices(){
+  const voices = speechSynthesis.getVoices();
+  const de = voices.filter(v=>v.lang.startsWith('de'));
+  if(de.length) germanVoice = de.find(v=>v.name.includes('Google'))||de.find(v=>v.name.includes('Katja'))||de[0];
+}
+speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+function speak(text){
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang='de-DE'; u.rate=0.85;
+  if(germanVoice) u.voice=germanVoice;
+  speechSynthesis.speak(u);
+}
+
+// ====== SRS CORE ======
+const INTERVALS_DAYS = [0, 1, 3, 7, 16, 35, 90]; // box 0..6
+const MAX_BOX = INTERVALS_DAYS.length - 1;
+const NEW_WORDS_PER_DAY = 15;
+const STORAGE_KEY = 'de_srs_progress_v1';
+const DAILY_KEY = 'de_srs_daily_v1';
+
+function loadProgress(){
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch(e){ return {}; }
+}
+function saveProgress(p){ localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }
+
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function loadDaily(){
+  try {
+    const d = JSON.parse(localStorage.getItem(DAILY_KEY));
+    if(d && d.date === todayStr()) return d;
+  } catch(e){}
+  return { date: todayStr(), newStudied: 0 };
+}
+function saveDaily(d){ localStorage.setItem(DAILY_KEY, JSON.stringify(d)); }
+
+let progress = loadProgress();
+let daily = loadDaily();
+
+function getState(idx){
+  return progress[idx] || { box: 0, due: 0, seen: false, correctStreak: 0 };
+}
+function setState(idx, state){ progress[idx] = state; saveProgress(progress); }
+
+function rate(idx, grade){ // grade: 'again' | 'hard' | 'good' | 'easy'
+  const s = getState(idx);
+  const now = Date.now();
+  let box = s.box;
+  let mult = 1;
+  if(grade === 'again'){ box = 0; mult = 0.007; } // ~10 min
+  else if(grade === 'hard'){ box = Math.max(0, box - 1); mult = 0.6; }
+  else if(grade === 'good'){ box = Math.min(MAX_BOX, box + 1); mult = 1; }
+  else if(grade === 'easy'){ box = Math.min(MAX_BOX, box + 2); mult = 1.3; }
+  const days = INTERVALS_DAYS[box] * mult;
+  const due = now + Math.max(days, grade==='again'?0.007:0.02) * 86400000;
+  setState(idx, {
+    box,
+    due,
+    seen: true,
+    correctStreak: (grade==='good'||grade==='easy') ? (s.correctStreak||0)+1 : 0
+  });
+}
+
+// ====== DECK / FILTER STATE ======
+let activeLevel = 'all';
+let direction = 'de-en'; // or 'en-de'
+let mode = 'flip'; // or 'type'
+let queue = [];
+let current = null;
+let answered = false;
+
+function matchesLevel(entry){ return activeLevel==='all' || entry.l===activeLevel; }
+
+function buildQueue(){
+  const now = Date.now();
+  const due = [];
+  const fresh = [];
+  V.forEach((entry, idx) => {
+    if(!matchesLevel(entry)) return;
+    const s = getState(idx);
+    if(s.seen && s.due <= now) due.push(idx);
+    else if(!s.seen) fresh.push(idx);
+  });
+  // shuffle due
+  for(let i=due.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [due[i],due[j]]=[due[j],due[i]]; }
+  let allowedNew = Math.max(0, NEW_WORDS_PER_DAY - daily.newStudied);
+  const newBatch = fresh.slice(0, allowedNew);
+  queue = due.concat(newBatch);
+}
+
+function deckStats(){
+  const now = Date.now();
+  let total=0, dueCount=0, mastered=0, seenCount=0;
+  V.forEach((entry, idx) => {
+    if(!matchesLevel(entry)) return;
+    total++;
+    const s = getState(idx);
+    if(s.seen) seenCount++;
+    if(s.seen && s.due<=now) dueCount++;
+    if(s.box >= 5) mastered++;
+  });
+  return {total, dueCount, mastered, seenCount};
+}
+
+function renderStats(){
+  const s = deckStats();
+  document.getElementById('statsBar').innerHTML =
+    `<span><b>${s.total}</b> in level</span>` +
+    `<span><b>${s.dueCount}</b> due now</span>` +
+    `<span><b>${s.seenCount}</b> studied</span>` +
+    `<span><b>${s.mastered}</b> mastered</span>` +
+    `<span><b>${daily.newStudied}</b>/${NEW_WORDS_PER_DAY} new today</span>`;
+}
+
+function levenshtein(a,b){
+  a=a.toLowerCase().trim(); b=b.toLowerCase().trim();
+  const m=a.length,n=b.length;
+  const d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);
+  for(let j=0;j<=n;j++) d[0][j]=j;
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++)
+    d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]:1+Math.min(d[i-1][j],d[i][j-1],d[i-1][j-1]);
+  return d[m][n];
+}
+function fuzzyMatch(input, target){
+  const norm = s => s.toLowerCase().trim().replace(/^(der|die|das)\s+/,'');
+  const a = norm(input), b = norm(target);
+  if(a===b) return true;
+  if(a==='') return false;
+  // Short words (er/es/an/in/zu/ich, etc.) must match exactly — one-letter
+  // typo tolerance on a 2-4 letter word would accept a different, wrong word
+  // (e.g. typing "es" when the target is "er"). Fuzzy tolerance only kicks in
+  // for longer words, where it forgives real typos without masking wrong answers.
+  if(b.length <= 4) return false;
+  const dist = levenshtein(a,b);
+  return dist <= Math.max(1, Math.floor(b.length*0.15));
+}
+
+function nextCard(){
+  answered = false;
+  if(queue.length === 0){ buildQueue(); }
+  if(queue.length === 0){ renderEmpty(); renderStats(); return; }
+  current = queue.shift();
+  renderCard();
+  renderStats();
+}
+
+function renderEmpty(){
+  const s = deckStats();
+  document.getElementById('sessionArea').innerHTML = `
+    <div class="empty-state">
+      <h2>✅ All caught up!</h2>
+      <p>No cards due right now for this filter${daily.newStudied>=NEW_WORDS_PER_DAY ? ' and today\'s new-word cap is reached.' : '.'}</p>
+      <p style="margin-top:8px;font-size:12px;color:#888">Come back later, or switch level/filters above.</p>
+    </div>`;
+}
+
+function renderCard(){
+  const entry = V[current];
+  const isDE = direction === 'de-en';
+  const frontText = isDE ? (entry.a ? entry.a+' '+entry.w : entry.w) : entry.t;
+  const backWord = isDE ? entry.t : (entry.a ? entry.a+' '+entry.w : entry.w);
+  const speakText = entry.a ? entry.a+' '+entry.w : entry.w;
+  const badgeClass = 'badge-'+entry.l.toLowerCase();
+
+  let html = `<div class="card">
+    <span class="badge ${badgeClass}">${entry.l} • ${entry.c}</span>
+    <div class="front-word">${frontText} ${isDE ? `<span class="speak-btn" onclick="speak('${speakText.replace(/'/g,"\\'")}')">🔊</span>` : ''}</div>`;
+
+  if(mode === 'type'){
+    html += `<input type="text" class="type-input" id="typeInput" placeholder="Type the ${isDE?'English':'German'} translation…" autocomplete="off" autocapitalize="off">
+    <div class="result-msg" id="resultMsg"></div>
+    <div class="action-row"><button onclick="checkTyped()">Check</button></div>`;
+  } else {
+    html += `<div class="action-row"><button onclick="flipCard()">Show answer</button></div>`;
+  }
+
+  html += `<div class="back-panel" id="backPanel">
+      <div class="translation"><b>${backWord}</b> ${!isDE ? `<span class="speak-btn" onclick="speak('${speakText.replace(/'/g,"\\'")}')">🔊</span>` : ''}</div>
+      ${entry.pl ? `<div class="plural-note">Plural: ${entry.pl}</div>` : ''}
+      <div class="example">${entry.ex}</div>
+      <div class="example-en">${entry.ee}</div>
+      <div class="btn-row">
+        <button class="btn-again" onclick="gradeCard('again')">Again</button>
+        <button class="btn-hard" onclick="gradeCard('hard')">Hard</button>
+        <button class="btn-good" onclick="gradeCard('good')">Good</button>
+        <button class="btn-easy" onclick="gradeCard('easy')">Easy</button>
+      </div>
+    </div>`;
+
+  html += `</div>`;
+  document.getElementById('sessionArea').innerHTML = html;
+
+  if(mode === 'type'){
+    const inp = document.getElementById('typeInput');
+    inp.focus();
+    inp.addEventListener('keydown', e => { if(e.key==='Enter') checkTyped(); });
+  }
+  if(!isDE && mode==='flip'){ /* nothing extra */ }
+}
+
+function flipCard(){
+  answered = true;
+  document.getElementById('backPanel').classList.add('show');
+}
+
+function checkTyped(){
+  if(answered) return;
+  const entry = V[current];
+  const isDE = direction === 'de-en';
+  const input = document.getElementById('typeInput').value;
+  const target = isDE ? entry.t : (entry.a ? entry.a+' '+entry.w : entry.w);
+  const ok = isDE ? input.trim().length>0 : fuzzyMatch(input, target);
+  const msg = document.getElementById('resultMsg');
+  if(isDE){
+    msg.textContent = 'Compare your answer with the reveal below.';
+    msg.className = 'result-msg';
+  } else if(ok){
+    msg.textContent = '✓ Correct!';
+    msg.className = 'result-msg result-correct';
+  } else {
+    msg.textContent = '✗ Not quite — check the answer below.';
+    msg.className = 'result-msg result-wrong';
+  }
+  answered = true;
+  document.getElementById('backPanel').classList.add('show');
+}
+
+function gradeCard(grade){
+  if(!answered) return;
+  const s = getState(current);
+  const wasNew = !s.seen;
+  rate(current, grade);
+  if(wasNew){ daily.newStudied++; saveDaily(daily); }
+  nextCard();
+}
+
+// ====== CONTROLS ======
+document.querySelectorAll('.level-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.level-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeLevel = btn.dataset.level;
+    buildQueue(); nextCard();
+  });
+});
+document.getElementById('dirDE').addEventListener('click', ()=>{ direction='de-en'; setDirBtns(); nextCard(); });
+document.getElementById('dirEN').addEventListener('click', ()=>{ direction='en-de'; setDirBtns(); nextCard(); });
+function setDirBtns(){
+  document.getElementById('dirDE').classList.toggle('active', direction==='de-en');
+  document.getElementById('dirEN').classList.toggle('active', direction==='en-de');
+}
+document.getElementById('modeFlip').addEventListener('click', ()=>{ mode='flip'; setModeBtns(); nextCard(); });
+document.getElementById('modeType').addEventListener('click', ()=>{ mode='type'; setModeBtns(); nextCard(); });
+function setModeBtns(){
+  document.getElementById('modeFlip').classList.toggle('active', mode==='flip');
+  document.getElementById('modeType').classList.toggle('active', mode==='type');
+}
+
+document.getElementById('resetLink').addEventListener('click', ()=>{
+  if(confirm('Reset ALL spaced-repetition progress? This cannot be undone.')){
+    progress = {}; saveProgress(progress);
+    daily = {date: todayStr(), newStudied:0}; saveDaily(daily);
+    buildQueue(); nextCard();
+  }
+});
+document.getElementById('exportLink').addEventListener('click', ()=>{
+  const blob = new Blob([JSON.stringify({progress, daily})], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'german-srs-progress.json'; a.click();
+  URL.revokeObjectURL(url);
+});
+document.getElementById('importLink').addEventListener('click', ()=> document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change', (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const data = JSON.parse(reader.result);
+      if(data.progress){ progress = data.progress; saveProgress(progress); }
+      if(data.daily){ daily = data.daily; saveDaily(daily); }
+      buildQueue(); nextCard();
+      alert('Progress imported.');
+    }catch(err){ alert('Invalid file.'); }
+  };
+  reader.readAsText(file);
+});
+
+// ====== INIT ======
+buildQueue();
+nextCard();
+</script>
+</body>
+</html>
